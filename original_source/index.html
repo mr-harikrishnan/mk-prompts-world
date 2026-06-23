@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MK_PROMPTS_WORLD | Premium AI Prompt Showcase</title>
+  <meta name="description" content="Explore and copy premium AI art prompts for Love Theme, Long Distance, Aesthetics, and 4K Realistic Posters. Customize prompts instantly.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Background Container (always active behind sections) -->
+  <div id="particles-container"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. INTRO LANDING SCREEN                    -->
+  <!-- ========================================== -->
+  <section id="intro-screen">
+    <!-- Starry & Grid Overlay -->
+    <div class="stars-overlay"></div>
+    <div class="grid-overlay"></div>
+    
+    <div class="intro-visual">
+      <!-- World Map SVG Outline -->
+      <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <path class="map-path" d="M 150,150 Q 300,100 450,220 T 850,200" fill="none" stroke="rgba(255, 107, 107, 0.15)" stroke-width="2" stroke-dasharray="8 4" />
+        <!-- Floating dots/nodes representing cities -->
+        <circle cx="150" cy="150" r="4" class="city-node origin" />
+        <circle cx="850" cy="200" r="4" class="city-node destination" />
+      </svg>
+
+      <!-- Airplane flying SVG -->
+      <div class="airplane-container" id="airplane-node">
+        <svg class="airplane-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="url(#plane-grad)"/>
+          <defs>
+            <linearGradient id="plane-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff758f" />
+              <stop offset="100%" stop-color="#ff7eb3" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="airplane-glow"></div>
+      </div>
+    </div>
+
+    <div class="intro-content">
+      <div class="brand-badge">MK LOVE ART</div>
+      <h1 class="intro-title">Welcome to <br><span class="gradient-text">MK PROMPTS WORLD</span></h1>
+      <p class="intro-subtitle">Explore a universe of romantic AI art, long-distance stories, aesthetic designs & 4K realistic prompts.</p>
+      <button id="enter-btn" class="glowing-btn">
+        <span>Enter World</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 2. MAIN APP CONTENT                        -->
+  <!-- ========================================== -->
+  <main id="main-content" class="hidden">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo-container">
+        <div class="admin-logo-wrapper" id="admin-logo-click">
+          <img id="admin-logo-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=80" alt="MK Prompts World Logo">
+          <div class="logo-ring"></div>
+        </div>
+        <div class="logo-text">
+          <h2 id="header-admin-name">MK PROMPTS WORLD</h2>
+          <span class="logo-sub">AI Art Prompt Hub</span>
+        </div>
+      </div>
+
+      <!-- Instagram Stats Badge -->
+      <a href="https://www.instagram.com/mk_prompts_world" target="_blank" class="instagram-badge" id="insta-badge-link" rel="noopener noreferrer">
+        <div class="insta-icon-wrapper">
+          <svg class="insta-svg" viewBox="0 0 24 24" width="20" height="20">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2" fill="none"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="insta-info">
+          <span class="insta-username" id="insta-username-text">@mk_prompts_world</span>
+          <span class="insta-followers" id="insta-followers-text">120K followers</span>
+        </div>
+        <div class="badge-arrow">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+      </a>
+    </header>
+
+    <!-- Search & Filters Hero -->
+    <section class="search-hero">
+      <div class="hero-bg-glow"></div>
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20">
+          <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="search-bar" placeholder="Search prompts (e.g. long distance, anime, poster, love)..." autocomplete="off">
+        <button id="clear-search-btn" class="clear-btn hidden">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Categories Tags -->
+      <div class="categories-container">
+        <button class="cat-tag active" data-category="all">All Collection</button>
+        <button class="cat-tag" data-category="love">Love & Couples</button>
+        <button class="cat-tag" data-category="long-distance">Long Distance</button>
+        <button class="cat-tag" data-category="aesthetic">Aesthetic Art</button>
+        <button class="cat-tag" data-category="poster">4K Posters</button>
+        <button class="cat-tag" data-category="customizable">Customizable</button>
+      </div>
+    </section>
+
+    <!-- Prompts Showcase Gallery -->
+    <section class="gallery-section">
+      <div class="section-header">
+        <h3 class="section-title">Aesthetic Prompt Gallery</h3>
+        <span class="results-count" id="results-counter">0 Prompts Found</span>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Cards will be dynamically injected here via JS -->
+      </div>
+      <div class="no-results hidden" id="no-results-view">
+        <div class="no-results-icon">💫</div>
+        <h4>No matching prompts found</h4>
+        <p>Try searching another keyword or choose a different category above.</p>
+      </div>
+    </section>
+
+    <!-- Sticky Footer Actions & Instagram Link -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <p>&copy; 2026 <span class="gradient-text">MK PROMPTS WORLD</span>. Built for creators & romantic souls.</p>
+      </div>
+      <div class="footer-right">
+        <button id="feedback-trigger-btn" class="footer-btn">
+          <svg class="footer-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Feedback & Rating
+        </button>
+        <button id="creator-portal-btn" class="footer-btn highlight">
+          <svg class="footer-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Creator Portal
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 3. MODALS AND POPUPS                       -->
+  <!-- ========================================== -->
+
+  <!-- Modal Backdrop (Shared overlay for modals) -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <!-- A. PROMPT DETAIL MODAL -->
+  <div id="prompt-detail-modal" class="modal hidden">
+    <button class="modal-close-btn">&times;</button>
+    <div class="modal-body-split">
+      <div class="modal-image-panel">
+        <img id="detail-image" src="" alt="Prompt Preview">
+        <div class="image-overlay-glow"></div>
+      </div>
+      <div class="modal-info-panel">
+        <div class="modal-tags" id="detail-tags"></div>
+        <h2 class="modal-title" id="detail-title">Romantic Long Distance Flight Art</h2>
+        <p class="modal-description" id="detail-desc">A beautiful description of the AI generated artwork prompt details.</p>
+        
+        <div class="prompt-box-container">
+          <div class="prompt-box-header">
+            <span>AI Prompt</span>
+            <span class="prompt-version-badge" id="custom-badge-indicator">Original</span>
+          </div>
+          <div class="prompt-box-wrapper">
+            <pre class="prompt-text" id="detail-prompt-text"></pre>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="copy-prompt-btn" class="glowing-btn action-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy Full Prompt</span>
+          </button>
+          
+          <button id="customize-trigger-btn" class="glowing-btn action-btn outline hidden">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            <span>Customize Prompt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. CUSTOMIZE PROMPT MODAL (AI Chat-bot Style) -->
+  <div id="customize-prompt-modal" class="modal hidden">
+    <button class="modal-close-btn">&times;</button>
+    <div class="modal-header-bar">
+      <h3>AI Prompt Customizer</h3>
+      <p>Modify specific words of this prompt using our helper bot.</p>
+    </div>
+    <div class="modal-body-split">
+      <!-- Left side: Questions Form (AI bot asks questions) -->
+      <div class="chatbot-form-panel">
+        <div class="bot-avatar-intro">
+          <div class="bot-avatar">🤖</div>
+          <div class="bot-bubble">
+            <p>Hey! I am the <strong>MK Prompt Bot</strong>. I can customize this AI prompt for you. Please answer the customization questions below, and I will inject them perfectly into the prompt structure!</p>
+          </div>
+        </div>
+
+        <!-- Dynamic inputs container based on prompt questions -->
+        <div id="customizer-questions-list" class="customizer-inputs-container">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+        <button id="apply-customizations-btn" class="glowing-btn action-btn full-width">
+          <span>Apply Modifications</span>
+        </button>
+      </div>
+
+      <!-- Right side: Live Preview & Copy Output -->
+      <div class="chatbot-preview-panel">
+        <div class="mini-preview-card">
+          <img id="custom-preview-img" src="" alt="Prompt Preview">
+          <div class="mini-preview-info">
+            <h4 id="custom-preview-title">Title</h4>
+            <span class="preview-tag">Live Customization Preview</span>
+          </div>
+        </div>
+
+        <div class="prompt-box-container">
+          <div class="prompt-box-header">
+            <span>Customized Output</span>
+            <span class="prompt-version-badge customized">Customized</span>
+          </div>
+          <div class="prompt-box-wrapper">
+            <pre class="prompt-text" id="customized-prompt-output">Answer the questions on the left to see the customized prompt live here...</pre>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="copy-customized-prompt-btn" class="glowing-btn action-btn full-width disabled" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy Customized Prompt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. FOLLOW POPUP (Triggered on Copy) -->
+  <div id="follow-popup-modal" class="popup-modal hidden">
+    <button class="popup-close-btn">&times;</button>
+    <div class="popup-header-icon">🎉</div>
+    <h2>Prompt Copied Successfully!</h2>
+    <p class="popup-subtext">The AI Prompt is saved to your clipboard. Paste it in Midjourney, Bing Image Creator, or DALL-E 3.</p>
+    
+    <div class="follow-promo-card">
+      <div class="promo-bg-glow"></div>
+      <h3>Follow for MORE updates</h3>
+      <p>Get daily fresh AI image ideas and prompts on our official Instagram page.</p>
+      
+      <a href="https://www.instagram.com/mk_prompts_world" target="_blank" class="glowing-btn insta-promo-btn" id="follow-promo-insta-link" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="insta-svg">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        <span>Connect with MK Love Art</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- D. FEEDBACK / RATING MODAL -->
+  <div id="feedback-modal" class="modal small-modal hidden">
+    <button class="modal-close-btn">&times;</button>
+    <div class="feedback-container">
+      <h3>Feedback & Rating</h3>
+      <p>Help us improve MK PROMPTS WORLD. Tell us your thoughts!</p>
+      
+      <div class="star-rating-wrapper">
+        <span class="rating-star" data-rating="1">★</span>
+        <span class="rating-star" data-rating="2">★</span>
+        <span class="rating-star" data-rating="3">★</span>
+        <span class="rating-star" data-rating="4">★</span>
+        <span class="rating-star" data-rating="5">★</span>
+      </div>
+      <span class="rating-label" id="rating-label-text">Select rating</span>
+
+      <div class="input-group">
+        <label for="feedback-name">Your Name (Optional)</label>
+        <input type="text" id="feedback-name" placeholder="John Doe">
+      </div>
+
+      <div class="input-group">
+        <label for="feedback-comments">Comments / Suggestions</label>
+        <textarea id="feedback-comments" rows="4" placeholder="What prompts do you want to see next? How can we improve?"></textarea>
+      </div>
+
+      <button id="submit-feedback-btn" class="glowing-btn action-btn full-width">
+        <span>Submit Feedback</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- E. ADMIN LOGIN / PORTAL MODAL -->
+  <div id="admin-login-modal" class="modal small-modal hidden">
+    <button class="modal-close-btn">&times;</button>
+    <div class="admin-login-container">
+      <div class="portal-header">
+        <span class="portal-icon">🔑</span>
+        <h3>Creator Access Code</h3>
+        <p>Please enter your access key to enter the dashboard.</p>
+      </div>
+      
+      <div class="input-group">
+        <label for="admin-password">Creator Access Key</label>
+        <input type="password" id="admin-password" placeholder="Enter Access Key...">
+        <span id="login-error-msg" class="error-text hidden">Incorrect access key. Try again.</span>
+      </div>
+
+      <button id="admin-login-btn" class="glowing-btn action-btn full-width">
+        <span>Unlock Dashboard</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- F. ADMIN DASHBOARD MODAL -->
+  <div id="admin-dashboard-modal" class="modal large-modal hidden">
+    <button class="modal-close-btn">&times;</button>
+    <div class="admin-dashboard-layout">
+      <!-- Left sidebar: Admin Menu -->
+      <aside class="admin-sidebar">
+        <div class="admin-profile-summary">
+          <div class="admin-avatar">
+            <img id="dash-admin-avatar-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=80" alt="Admin Avatar">
+          </div>
+          <h4 id="dash-admin-name">MK Prompts World</h4>
+          <span class="role-badge">Creator / Admin</span>
+        </div>
+        <nav class="admin-nav">
+          <button class="admin-nav-btn active" data-tab="stats-tab">
+            <span>📈 Analytics & Stats</span>
+          </button>
+          <button class="admin-nav-btn" data-tab="prompts-tab">
+            <span>🖼 Manage Prompts</span>
+          </button>
+          <button class="admin-nav-btn" data-tab="settings-tab">
+            <span>⚙ Profile & Logo Settings</span>
+          </button>
+          <button class="admin-nav-btn" data-tab="feedback-tab">
+            <span>💌 User Feedbacks</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="admin-logout-btn" class="logout-btn">Log out</button>
+        </div>
+      </aside>
+
+      <!-- Right Panel: Dynamic Tabs Content -->
+      <div class="admin-main-panel">
+        
+        <!-- Tab 1: Stats -->
+        <div id="stats-tab" class="admin-tab-content active">
+          <h3 class="tab-title">Analytics Dashboard</h3>
+          <p class="tab-subtitle">Real-time engagement figures for your prompts.</p>
+          
+          <div class="stats-counter-grid">
+            <div class="stat-card">
+              <span class="stat-icon">👥</span>
+              <div class="stat-data">
+                <span class="stat-num" id="stat-total-visits">0</span>
+                <span class="stat-label">Total Visits</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📋</span>
+              <div class="stat-data">
+                <span class="stat-num" id="stat-total-copies">0</span>
+                <span class="stat-label">Total Copies</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⭐</span>
+              <div class="stat-data">
+                <span class="stat-num" id="stat-avg-rating">0.0</span>
+                <span class="stat-label">Average Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-table-container">
+            <h4>Prompt Copies Analytics</h4>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Prompt Preview</th>
+                    <th>Prompt Title</th>
+                    <th>Category</th>
+                    <th class="text-center">Copy Count</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-prompts-tbody">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Manage Prompts -->
+        <div id="prompts-tab" class="admin-tab-content">
+          <div class="tab-header-actions">
+            <div>
+              <h3 class="tab-title">Prompt Management</h3>
+              <p class="tab-subtitle">Create, view, and delete showcase items.</p>
+            </div>
+            <button id="add-prompt-trigger-btn" class="glowing-btn action-btn small">
+              <span>+ Add New Prompt</span>
+            </button>
+          </div>
+
+          <!-- Add Prompt Form (Collapsible/Hidden by default) -->
+          <div id="add-prompt-form-container" class="admin-form-box hidden">
+            <h4 id="form-heading">Create New Prompt Post</h4>
+            <form id="new-prompt-form" class="form-grid">
+              <div class="form-group span-2">
+                <label for="prompt-title">Title *</label>
+                <input type="text" id="prompt-title" placeholder="e.g. Dreamy Couple Long Distance Flight" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prompt-category">Category *</label>
+                <select id="prompt-category" required>
+                  <option value="love">Love & Couples</option>
+                  <option value="long-distance">Long Distance</option>
+                  <option value="aesthetic">Aesthetic Art</option>
+                  <option value="poster">4K Posters</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="prompt-tags">Tags (Comma-separated) *</label>
+                <input type="text" id="prompt-tags" placeholder="e.g. love, flight, dream, aesthetic, 4k" required>
+              </div>
+
+              <div class="form-group span-2">
+                <label for="prompt-desc">Short Description *</label>
+                <input type="text" id="prompt-desc" placeholder="e.g. A gorgeous romantic digital art piece of two lovers connected across worlds..." required>
+              </div>
+
+              <div class="form-group span-2">
+                <label for="prompt-image-upload">Upload Preview Image *</label>
+                <div class="upload-dropzone">
+                  <input type="file" id="prompt-image-upload" accept="image/*" class="file-input-hidden">
+                  <div class="dropzone-label">
+                    <span class="upload-icon">📸</span>
+                    <span class="upload-text">Click or drag image file here</span>
+                    <span class="upload-filename" id="upload-filename-display">No file selected</span>
+                  </div>
+                  <img id="image-upload-preview" class="image-upload-preview hidden" src="" alt="Upload Preview">
+                </div>
+              </div>
+
+              <div class="form-group span-2">
+                <label for="prompt-content">Midjourney/AI Prompt Template *</label>
+                <textarea id="prompt-content" rows="4" placeholder="e.g. A beautiful digital art of {boy_name} and {girl_name} sitting on cloud next to a flight, starlit dark world map backdrop, aesthetic soft tones, realistic, 4k --ar 16:9" required></textarea>
+                <small class="form-help">Use curly braces <code>{var_name}</code> to indicate customizable fields. Example: <code>{boy_name}</code>, <code>{girl_name}</code>, <code>{city}</code>.</small>
+              </div>
+
+              <!-- Customization Questions Section -->
+              <div class="form-group span-2">
+                <div class="section-divider">Customization Tool setup (Optional)</div>
+                <p class="section-divider-sub">Define questions that users will answer to change the variables in the prompt template. Max 5 questions.</p>
+                
+                <div id="questions-builder-container" class="questions-builder-list">
+                  <!-- JS will dynamically add question builder rows -->
+                </div>
+                
+                <button type="button" id="add-question-builder-btn" class="add-sub-btn">+ Add Custom Question</button>
+              </div>
+
+              <div class="form-actions span-2">
+                <button type="button" id="cancel-prompt-form-btn" class="form-btn cancel">Cancel</button>
+                <button type="submit" class="form-btn submit">Save Prompt Post</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Prompts List -->
+          <div class="admin-prompts-grid-list" id="admin-prompts-list">
+            <!-- Dynamic elements -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Settings -->
+        <div id="settings-tab" class="admin-tab-content">
+          <h3 class="tab-title">Profile & Instagram Integration</h3>
+          <p class="tab-subtitle">Configure your public-facing creator profile details.</p>
+          
+          <form id="admin-settings-form" class="form-grid max-w-600">
+            <div class="form-group">
+              <label for="settings-admin-name">Creator Page Name</label>
+              <input type="text" id="settings-admin-name" value="MK PROMPTS WORLD" required>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-insta-username">Instagram Handle</label>
+              <input type="text" id="settings-insta-username" value="@mk_prompts_world" required>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-insta-link">Instagram Link URL</label>
+              <input type="url" id="settings-insta-link" value="https://www.instagram.com/mk_prompts_world" required>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-insta-followers">Followers Display Text</label>
+              <input type="text" id="settings-insta-followers" value="120K followers" required>
+            </div>
+
+            <div class="form-group">
+              <label for="settings-admin-password">Creator Access Key</label>
+              <input type="password" id="settings-admin-password" placeholder="Set a new secret password key" required>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="settings-logo-upload">Logo Profile Picture</label>
+              <div class="logo-settings-upload">
+                <img id="settings-logo-preview" class="settings-logo-preview" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=80" alt="Logo Preview">
+                <div class="upload-btn-wrapper">
+                  <button type="button" class="upload-btn">Choose Image</button>
+                  <input type="file" id="settings-logo-upload" accept="image/*">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions span-2">
+              <button type="submit" class="glowing-btn action-btn">
+                <span>Save Profile Changes</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 4: User Feedbacks -->
+        <div id="feedback-tab" class="admin-tab-content">
+          <div class="tab-header-actions">
+            <div>
+              <h3 class="tab-title">User Feedbacks & Ratings</h3>
+              <p class="tab-subtitle">See what your followers think about your website and prompts.</p>
+            </div>
+            <button id="clear-feedbacks-btn" class="logout-btn delete-all">Delete All Feedbacks</button>
+          </div>
+
+          <div class="feedback-list-container" id="admin-feedbacks-list">
+            <!-- Dynamic feedback cards -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Main Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
